@@ -31,11 +31,15 @@ L-values and their references are given this name because they are found on the 
 
 R-values and their references are found on the *right* side of the '=' sign and don't have names.  They are used to initialize l-values and are destructed at the end of the statement in which they are found.
 
+    int fifteen = 10 + 5; 
+
+In the preceding example, the variable `fifteen` is an l-value while the result of the expression `10 + 5` is an r-value.
+
 C++11 introduced the ability to differentiate between the two types of values and references: 
 * l-value reference:  `int&`
 * r-value reference:  `int&&`
 
-This ability to know when an argument is an r-value reference allows the programmer to optimize the acquisition of data within an argument.  Instead of copying the data from a provided argument, the programmer can more efficiently *move* the data out of the argument and into its own storage.  The type of the argument must support move construction and move assignment, however.  The built-in types already support move mechanics, and it is simple to add them to custom classes.
+This ability to know when an argument is an r-value reference allows the programmer to specialize functions to take advantage of the difference between the reference types.  If the argument to a function were an r-value, instead of copying the data from a provided argument, the programmer can more efficiently *move* the data out of the argument and into its own storage.  The type of the argument must support move construction and move assignment, however.  The built-in types already support move mechanics, and it is simple to add them to custom classes.
 * Move Constructor: `Foo(Foo&& rhs);`
 * Move Assignment: `Foo& operator=(Foo&& rhs);`
 
@@ -45,7 +49,7 @@ If needed, but not written, the compiler will generate:
 * a destructor: `~Foo();` - 
 * a copy constructor: `Foo(const Foo& rhs);`
 * a copy assignment operator: `Foo& operator=(const Foo& rhs);`
-You may have heard of "The Rule of Three."  It is a reminder that if you define one of these three: the destructor, copy constructor, or copy assignment operator, then you should define all three.  This is to properly handle copy or destruction of a particular resource (i.e. a file-handle).
+You may have heard of "The Rule of Three."  If you define one of these three: the destructor, copy constructor, or copy assignment operator, then you should define all three.  This is to properly handle copy or destruction of a managed resource such as a file-handle or mutex lock.
 
 C++11 adds two more:
 * a move constructor: `Foo(Foo&& rhs);`
