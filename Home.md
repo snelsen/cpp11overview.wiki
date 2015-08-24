@@ -1,5 +1,4 @@
-# cpp11overview
-Overview of C++11
+# Overview of C++11
 
 Much of the material in this presentation is derived and extracted from Scott Meyers' book _Effective Modern C++_.  I highly recommend you get a copy and go through it.  He does a great job presenting the material in small and easily consumed pieces with a easy going manner.
 
