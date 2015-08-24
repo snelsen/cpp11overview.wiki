@@ -2,16 +2,31 @@ Welcome to the cpp11overview wiki!
 
 # cpp11overview
 Overview of C++11
+Much of the material in this presentation is derived and extracted from Scott Meyers' book _Effective Modern C++_.  I highly recommend you get a copy and go through it.  He does a great job presenting the material in small and easily consumed pieces with a easy going manner.
+
 
 ## auto and decltype
 Use auto to have the compiler deduce the type of a variable for you.
 
     auto someVar = someFunction();
 
+`decltype` allows you to access the type of an object, and is usually used in templates where the return type is a dependent type of one of the template parameter types:
+
+    decltype(someVar) anotherVar;
+
+    template<typename Container, typename Index>
+    auto authAndAccess(Container& c, Index i)
+      -> decltype(c[i])
+    {
+       authenticateUser();
+       return c[i];
+    }
+
 ### `auto`'s type deduction rules
+`auto` deduces its type using nearly the same mechanism as the template type deduction system. Many additional details here... the big difference between `auto` and template type deduction comes in the use of initializer lists.  One can now use initializer lists (i.e. {3, 8, 2.5, "foo"}) to initialize classes and structs.  In auto type deduction, the compiler assumes that braced values are an initializer list, but template type deduction doesn't.  In the case of mixed-type initializer lists, the compiler cannot determine what type to use and will reject the code.
 
 ### `decltype`'s type deduction rules
-
+`decltype` works as you would expect, and will return an object or expression's type... mostly.  L-value expressions deduce as l-value references.
 
 ## R-value References and Move Semantics
 L-values and their references are given this name because they are found on the *left* side of the '=' sign.  They have names and can be used as arguments to functions.
