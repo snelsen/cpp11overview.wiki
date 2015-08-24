@@ -40,6 +40,7 @@ C++11 adds two more:
 
 Defining either either of the copy operations (or the destructor) will prevent automatic generation of the move operations.  The converse is also true.  Again, this is because if you need to handle the management of a resource for either a copy or move operation, then you have to handle it for the other.
 If, for example, you define the destructor because it is intended to be a base class, you can use the `default` keyword to signify that the default generated functions for copy and move will do: 
+
     Foo(Foo&& rhs) = default;
 
 ## Lambdas
@@ -48,15 +49,20 @@ If, for example, you define the destructor because it is intended to be a base c
 ## Smart Pointers
 ### unique_ptr
 Exclusive-ownership resource management
+
     auto upf = unique_ptr<Foo>(new Foo());
+
 This class will handle deletion of the Foo pointer when it goes out of scope.  By default, it calls `delete` on the pointer, but if needed, you can pass in a function object that it will use instead.
+
     auto delFoo = ...
     auto upf = unique_ptr<Foo, decltype(delFoo)>(new Foo());
 
 ### shared_ptr
 Shared-ownership resource management
 shared_ptr uses a reference-count mechanic to know how many copies of the pointer have been created, and when to delete the pointer that it owns.  It also has the ability to specify a custom deletion function, however the function is *not* part of its type.
+
     auto spf = shared_ptr<Foo>(new Foo(), delFoo);
+
 This allows objects of the same type to have different deletion functions.
 
 ### weak_ptr
