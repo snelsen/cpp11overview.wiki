@@ -66,6 +66,7 @@ One use of `weak_ptr` is for a child object to have access to its parent without
 ### Use `make_shared()` and `make_unique()` instead of `new`
 This prevents memory leaks in case the program is interrupted between the call to `new` and passing the pointer to the constructor for `shared_ptr` or `unique_ptr`.
 `make_unique` is only in C++14, but is trivial to write:
+
     template<typename T, typename... Ts>
     std::unique_ptr<T> make_unique(Ts&&... params)
     {
