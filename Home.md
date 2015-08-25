@@ -1,7 +1,11 @@
 # Overview of C++11
 
-Much of the material in this presentation is derived and extracted from Scott Meyers' book _Effective Modern C++_.  I highly recommend you get a copy and go through it.  He does a great job presenting the material in small and easily consumed pieces with a easy going manner.
+Much of the material in this presentation is derived and extracted from Scott Meyers' book _Effective Modern C++_.  I highly recommend you get a copy and go through it.  He does a great job presenting the material in small and easily consumed pieces with a easy going manner. 
 
+Additionally, my go-to sites for C++ information are:
+* <http://cplusplus.com>
+* <http://stackoverflow.com>
+* <http://en.cppreference.com> 
 
 ## auto and decltype
 Use auto to have the compiler deduce the type of a variable for you.
