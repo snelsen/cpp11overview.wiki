@@ -102,13 +102,16 @@ This class will handle deletion of the Foo pointer when it goes out of scope.  B
     auto delFoo = ...
     auto upf = unique_ptr<Foo, decltype(delFoo)>(new Foo());
 
+Due to its "unique" nature, unique_ptr has no copy mechanics, only move mechanics.
+
 ### shared_ptr
 Shared-ownership resource management
+
 shared_ptr uses a reference-count mechanic to know how many copies of the pointer have been created, and when to delete the pointer that it owns.  It also has the ability to specify a custom deletion function, however the function is *not* part of its type.
 
     auto spf = shared_ptr<Foo>(new Foo(), delFoo);
 
-This allows objects of the same type to have different deletion functions.
+This allows objects of the same type to have different deletion functions. 
 
 ### weak_ptr
 `weak_ptr` objects are generated from `shared_ptr` objects, and are effectively `shared_ptr` objects that can "dangle". They use a separate counter; therefore, don't *own* the pointer, so it could be deleted from underneath them.  Use `weak_ptr`'s `expired()` function to check if the pointer has been deleted, or `lock()` to generate a `shared_ptr` which can be used safely.
