@@ -67,7 +67,7 @@ If, for example, you define the destructor because it is intended to be a base c
 ## Lambda Expressions
 Lambdas allow on-the-fly definition of functions and interface adaptations.  They are effectively function objects which have their own internal state.  They are defined using a statement like this:
 
-    [](int val){ return val < 5; }
+    bool [](int val){ return val < 5; };
 
 And can be used like this:
 
