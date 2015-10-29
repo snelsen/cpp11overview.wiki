@@ -65,20 +65,24 @@ If, for example, you define the destructor because it is intended to be a base c
     Foo(Foo&& rhs) = default;
 
 ## Lambda Expressions
-Lambdas allow on-the-fly definition of functions and interface adaptations.
+Lambdas allow on-the-fly definition of functions and interface adaptations.  They are effectively function objects which have their own internal state.  They are defined using a statement like this:
+
+    [](int val){ return val < 5; }
+
+And can be used like this:
 
     find_if(intContainer.begin(), intContainer.end(),
             [](int val){ return val < 5; });
 
-The square braces are the _capture_ clause.  This allows access to arguments from outside the immediate statement. '=' signifies pass by value and '&' signifies pass by reference.
+The square braces are the _capture_ clause.  Elements within these square braces can be though of as the arguments to the constructor for the object I'm creating. This allows access to elements _outside_ the immediate statement. '=' signifies pass by value and '&' signifies pass by reference.  In the example below, I'm passing `x` by value. 
 
     int x = 4;
     find_if(begin(intContainer), end(intContainer),
             [=x](int val){ return val < x; });
 
-As you would expect from normal functions, between the parenthesis are the _parameters_, and between the curly braces is the _body_.
+The rest of the lambda statement can be thought of as the declaration & definition of the `operator()()` for the lambda function object.  As you would expect from normal functions, between the parenthesis are the _parameters_, and between the curly braces is the _body_.
 
-A return specification may be made between the parameters and the body if the return type is `auto`:
+A return specification (`-> sometype`) may be made between the parameters and the body if the return type is `auto`:
 
     auto get55; = auto []() -> int { return 55; }
 
