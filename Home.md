@@ -84,12 +84,12 @@ Lambdas allow on-the-fly definition of functions and interface adaptations.
 
 * Lambdas cannot be templated in C++11, but can still be used within templates using `decltype`:
 
-    template<typename T>
-    T someSillyFunction(const T& t)
-    {
-       auto identity = [](decltype(t) t){ return t; };
-       return identity(t);
-    }
+     template<typename T>
+     T someSillyFunction(const T& t)
+     {
+        auto identity = [](decltype(t) t){ return t; };
+        return identity(t);
+     }
 
 ## Smart Pointers
 ### unique_ptr
