@@ -66,31 +66,31 @@ If, for example, you define the destructor because it is intended to be a base c
 
 ## Lambda Expressions
 Lambdas allow on-the-fly definition of functions and interface adaptations.
-
+`
     find_if(intContainer.begin(), intContainer.end(),
             [](int val){ return val < 5; });
-
+`
 * The square braces are the _capture_ clause.  This allows access to arguments from outside the immediate statement. '=' signifies pass by value and '&' signifies pass by reference.
-
+`
     int x = 4;
     find_if(begin(intContainer), end(intContainer),
             [=x](int val){ return val < x; });
-
+`
 * As you would expect from normal functions, between the parenthesis are the _parameters_, and between the curly braces is the _body_.
 
 * A return specification may be made between the parameters and the body if the return type is `auto`:
-
+`
     auto get55; = auto []() -> int { return 55; }
-
+`
 * Lambdas cannot be templated in C++11, but can still be used within templates using `decltype`:
-
-     template<typename T>
-     T someSillyFunction(const T& t)
-     {
-        auto identity = [](decltype(t) t){ return t; };
-        return identity(t);
-     }
-
+`
+    template<typename T>
+    T someSillyFunction(const T& t)
+    {
+       auto identity = [](decltype(t) t){ return t; };
+       return identity(t);
+    }
+`
 ## Smart Pointers
 ### unique_ptr
 Exclusive-ownership resource management
